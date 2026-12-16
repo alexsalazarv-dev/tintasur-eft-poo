@@ -1,0 +1,48 @@
+CREATE DATABASE IF NOT EXISTS tintasur_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE tintasur_db;
+
+CREATE TABLE cliente (
+    rut VARCHAR(12) NOT NULL,
+    nombre_completo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(9) NOT NULL,
+    PRIMARY KEY (rut)
+);
+
+CREATE TABLE sesion (
+    codigo VARCHAR(8) NOT NULL,
+    rut_cliente VARCHAR(12) NOT NULL,
+    tipo_sesion ENUM('TATUAJE', 'PERFORACION') NOT NULL,
+    descripcion VARCHAR(200) NOT NULL,
+    duracion_minutos INT NOT NULL,
+    estado ENUM('AGENDADA', 'EN_PROCESO', 'FINALIZADA', 'CANCELADA') NOT NULL DEFAULT 'AGENDADA',
+    zona_tatuaje VARCHAR(40) NULL,
+    tamano_cm DECIMAL(5,2) NULL,
+    zona_perforacion VARCHAR(40) NULL,
+    material_joya VARCHAR(40) NULL,
+    PRIMARY KEY (codigo),
+    CONSTRAINT fk_sesion_cliente
+        FOREIGN KEY (rut_cliente) REFERENCES cliente(rut)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+INSERT INTO cliente (rut, nombre_completo, telefono) VALUES
+('18456789-2', 'Camila Rojas', '987654321'),
+('19234567-8', 'Matias Fuentes', '976543210'),
+('17890123-4', 'Valentina Soto', '965432109'),
+('20123456-K', 'Diego Paredes', '954321098'),
+('16789012-5', 'Francisca Mena', '943210987');
+
+INSERT INTO sesion (codigo, rut_cliente, tipo_sesion, descripcion, duracion_minutos, estado,
+                    zona_tatuaje, tamano_cm, zona_perforacion, material_joya) VALUES
+('SES-0001', '18456789-2', 'TATUAJE', 'Rosa con espinas', 180, 'FINALIZADA', 'Antebrazo', 12.50, NULL, NULL),
+('SES-0002', '19234567-8', 'PERFORACION', 'Perforacion de helix con aro', 30, 'FINALIZADA', NULL, NULL, 'Oreja', 'Titanio'),
+('SES-0003', '17890123-4', 'TATUAJE', 'Luna y estrellas', 120, 'AGENDADA', 'Cuello', 8.00, NULL, NULL),
+('SES-0004', '20123456-K', 'TATUAJE', 'Dragon japones', 480, 'EN_PROCESO', 'Espalda', 45.00, NULL, NULL),
+('SES-0005', '16789012-5', 'PERFORACION', 'Piercing de nariz pequeno', 20, 'AGENDADA', NULL, NULL, 'Nariz', 'Oro 14k'),
+('SES-0006', '18456789-2', 'PERFORACION', 'Piercing de ombligo', 25, 'AGENDADA', NULL, NULL, 'Ombligo', 'Acero quirurgico'),
+('SES-0007', '19234567-8', 'TATUAJE', 'Frase en letra cursiva', 90, 'CANCELADA', 'Pecho', 15.00, NULL, NULL),
+('SES-0008', '17890123-4', 'PERFORACION', 'Perforacion de ceja', 20, 'EN_PROCESO', NULL, NULL, 'Ceja', 'Acero quirurgico');
