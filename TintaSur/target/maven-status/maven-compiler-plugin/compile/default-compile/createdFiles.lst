@@ -1,0 +1,11 @@
+com\mycompany\tintasur\dao\ConexionBD.class
+com\mycompany\tintasur\dao\TintaSurDao.class
+com\mycompany\tintasur\dao\TintaSurDaoMySQL.class
+com\mycompany\tintasur\repository\TintaSurRepository.class
+com\mycompany\tintasur\controller\TintaSurViewFxmlController.class
+com\mycompany\tintasur\model\Sesion.class
+com\mycompany\tintasur\model\Cliente.class
+com\mycompany\tintasur\model\Tatuaje.class
+com\mycompany\tintasur\model\ProtocoloSanitario.class
+com\mycompany\tintasur\App.class
+com\mycompany\tintasur\model\Perforacion.class

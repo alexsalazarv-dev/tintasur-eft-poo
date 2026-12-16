@@ -1,0 +1,387 @@
+package com.mycompany.tintasur.controller;
+
+
+import com.mycompany.tintasur.model.Cliente;
+import com.mycompany.tintasur.model.Perforacion;
+import com.mycompany.tintasur.model.Sesion;
+import com.mycompany.tintasur.model.Tatuaje;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import com.mycompany.tintasur.repository.TintaSurRepository;
+import javafx.scene.input.KeyEvent;
+
+public class TintaSurViewFxmlController implements Initializable {
+
+    @FXML
+    private TableView<Sesion> tablaSesiones;
+    @FXML
+    private TableColumn<Sesion, String> colCodigo;
+    @FXML
+    private TableColumn<Sesion, String> colSesiones;
+    @FXML
+    private TableColumn<Sesion, String> colEstado;
+    @FXML
+    private TableColumn<Sesion, String> colTamanio;
+    @FXML
+    private TableColumn<Sesion, String> colZona;
+    @FXML
+    private TableColumn<Sesion, String> colMaterial;
+    @FXML
+    private TableColumn<Sesion, String> colDuracion;
+    @FXML
+    private TextField txtRut;
+    @FXML
+    private TextField txtNombre;
+    @FXML
+    private TextField txtFono;
+    @FXML
+    private TextField txtSesiones;
+    @FXML
+    private TextField txtDuracion;
+    @FXML
+    private ComboBox<String> ComboEstado;
+    @FXML
+    private TextArea txtDescripcion;
+    @FXML
+    private TextField txtTamanio;
+    @FXML
+    private CheckBox chackPerforacion;
+    @FXML
+    private ComboBox<String> comboZonaTatuaje;
+    @FXML
+    private ComboBox<String> comboZonaPerforacion;
+    @FXML
+    private ComboBox<String> comboMaterial;
+    @FXML
+    private Button buttonGuardar;
+    @FXML
+    private Label lblError;
+
+    private TintaSurRepository repository = new TintaSurRepository();
+    private final ObservableList<Sesion> listaSesiones = FXCollections.observableArrayList();
+    private Sesion sesionEditando = null;
+    
+    @FXML
+    
+    private TextField txtFiltro;
+    private final ObservableList<Sesion> listaFiltrada = FXCollections.observableArrayList();
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        ComboEstado.getItems().addAll("Agendada", "En proceso", "Finalizada","Cancelada");
+        comboZonaTatuaje.getItems().addAll("Brazo", "Antebrazo", "Espalda", "Pecho", "Pierna", "Cuello");
+        comboZonaPerforacion.getItems().addAll("Oreja", "Nariz", "Ceja", "Labio", "Ombligo");
+        comboMaterial.getItems().addAll("Acero quirurgico", "Titanio", "Oro 14k");
+        
+        txtSesiones.setEditable(false);
+        txtRut.setPromptText("Ej: 12345678-9");
+        txtFono.setPromptText("Ej: 987654321");
+        txtDuracion.setPromptText("15 a 480 min");
+        txtTamanio.setPromptText("1 a 100 cm");
+        
+        
+        txtRut.focusedProperty().addListener((obs, oldVal, newVal) -> {
+    if (!newVal) { // Al salir del campo RUT
+        String rutBuscado = txtRut.getText().trim();
+        long sesionesCliente = listaSesiones.stream()
+                .filter(s -> s.getCliente() != null && s.getCliente().getRut().equalsIgnoreCase(rutBuscado))
+                .count();
+
+        if (sesionesCliente > 0) {
+            listaSesiones.stream()
+                    .filter(s -> s.getCliente().getRut().equalsIgnoreCase(rutBuscado))
+                    .findFirst()
+                    .ifPresent(s -> {
+                        txtNombre.setText(s.getCliente().getNombre());
+                        txtFono.setText(String.valueOf(s.getCliente().getTelefono()));
+                    });
+            txtSesiones.setText(sesionesCliente + " previas");
+            lblError.setText("Cliente ya registrado (se agregará nueva sesión)");
+        } else {
+            txtSesiones.setText("0 (Nuevo)");
+        }
+    }
+});
+        
+
+        configurarColumnas();
+        cargarTabla();
+        perforacionOnAction(null);
+    }
+
+    private void configurarColumnas() {
+        colCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigo()));
+
+        colSesiones.setCellValueFactory(data -> {
+            Cliente c = data.getValue().getCliente();
+            return new SimpleStringProperty(c != null ? c.getNombre() + " (" + c.getRut() + ")" : "-");
+        });
+
+        colEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
+        
+        colDuracion.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDuracion() + " min"));
+
+        colTamanio.setCellValueFactory(data -> {
+            Sesion s = data.getValue();
+            if (s instanceof Tatuaje t) {
+                return new SimpleStringProperty(t.getTamanio() + " cm");
+            }
+            return new SimpleStringProperty("N/A");
+        });
+
+        colZona.setCellValueFactory(data -> {
+            Sesion s = data.getValue();
+            if (s instanceof Tatuaje t) {
+                return new SimpleStringProperty(t.getZonaCuerpo());
+            } else if (s instanceof Perforacion p) {
+                return new SimpleStringProperty(p.getZonaPerforacion());
+            }
+            return new SimpleStringProperty("-");
+        });
+
+        colMaterial.setCellValueFactory(data -> {
+            Sesion s = data.getValue();
+            if (s instanceof Perforacion p) {
+                return new SimpleStringProperty(p.getMaterialJoya());
+            }
+            return new SimpleStringProperty("N/A");
+        });
+
+        tablaSesiones.setItems(listaFiltrada);
+    }
+
+    private void cargarTabla() {
+        listaSesiones.setAll(repository.listar());
+        txtSesiones.setText(String.valueOf(listaSesiones.size()));
+        aplicarFiltro();
+    }
+
+    private String generarSiguienteCodigo() {
+        int max = 0;
+        for (Sesion s : listaSesiones) {
+            if (s.getCodigo() != null && s.getCodigo().startsWith("SES-")) {
+                try {
+                    int num = Integer.parseInt(s.getCodigo().substring(4));
+                    if (num > max) max = num;
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return String.format("SES-%04d", max + 1);
+    }
+
+    @FXML
+    private void perforacionOnAction(ActionEvent event) {
+        boolean esPerforacion = chackPerforacion.isSelected();
+
+        comboZonaPerforacion.setDisable(!esPerforacion);
+        comboMaterial.setDisable(!esPerforacion);
+        comboZonaTatuaje.setDisable(esPerforacion);
+        txtTamanio.setDisable(esPerforacion);
+    }
+
+    @FXML
+    private void guardarOnAction(ActionEvent event) {
+        try {
+            if (txtRut.getText().isEmpty() || txtNombre.getText().isEmpty()
+                    || txtFono.getText().isEmpty() || txtDescripcion.getText().isEmpty()
+                    || txtDuracion.getText().isEmpty() || ComboEstado.getValue() == null) {
+                lblError.setText("Complete todos los campos");
+                return;
+            }
+
+            if (!txtRut.getText().contains("-")
+                    || txtRut.getText().length() < 9
+                    || txtRut.getText().length() > 10) {
+                lblError.setText("RUT inválido. Ejemplo: 12345678-9");
+                return;
+            }
+
+            if (txtFono.getText().length() != 9) {
+                lblError.setText("El teléfono debe tener 9 dígitos");
+                return;
+            }
+
+            int duracion = Integer.parseInt(txtDuracion.getText());
+            if (duracion < 15 || duracion > 480) {
+                lblError.setText("La duración debe ser entre 15 y 480");
+                return;
+            }
+
+            Cliente cliente = new Cliente(txtRut.getText(), txtNombre.getText(),
+                    Integer.parseInt(txtFono.getText()));
+            Sesion sesion;
+
+            if (chackPerforacion.isSelected()) {
+                if (comboZonaPerforacion.getValue() == null || comboMaterial.getValue() == null) {
+                    lblError.setText("Seleccione zona y material");
+                    return;
+                }
+                sesion = new Perforacion(comboZonaPerforacion.getValue(), comboMaterial.getValue(),
+                        txtDescripcion.getText(), duracion, ComboEstado.getValue());
+            } else {
+                if (comboZonaTatuaje.getValue() == null || txtTamanio.getText().isEmpty()) {
+                    lblError.setText("Complete zona y tamaño");
+                    return;
+                }
+                double cm = Double.parseDouble(txtTamanio.getText());
+                if (cm < 1 || cm > 100) {
+                    lblError.setText("El tamaño debe ser entre 1 y 100 cm");
+                    return;
+                }
+                sesion = new Tatuaje(comboZonaTatuaje.getValue(), cm,
+                        txtDescripcion.getText(), duracion, ComboEstado.getValue());
+            }
+
+            sesion.setCliente(cliente);
+            
+            if (sesionEditando != null){
+                sesion.setCodigo(sesionEditando.getCodigo());
+                
+                if (repository.actualizar(sesion)){
+                    lblError.setText("Actualizado: " + sesion.getCodigo());
+                    cargarTabla();
+                    limpiarFormulario();
+                    salirModoEdicion();
+                }else{
+                    lblError.setText("No se pudo actualizar la sesion");
+                }
+                return;
+            }
+            
+            sesion.setCodigo(generarSiguienteCodigo());
+
+            if (repository.guardar(sesion)) {
+                lblError.setText("Guardado: " + sesion.getCodigo() + " ($" + (int) sesion.calcularCosto() + ")");
+                txtRut.clear();
+                txtNombre.clear();
+                txtFono.clear();
+                txtDuracion.clear();
+                txtDescripcion.clear();
+                txtTamanio.clear();
+                
+                cargarTabla();
+                limpiarFormulario();
+            } else {
+                lblError.setText("No se pudo guardar (revise MySQL o límite de cupos activos).");
+            }
+
+        } catch (NumberFormatException e) {
+            lblError.setText("Teléfono, duración y tamaño deben ser números");
+        }
+    }
+
+    private void limpiarFormulario() {
+        txtRut.clear();
+        txtNombre.clear();
+        txtFono.clear();
+        txtDuracion.clear();
+        txtDescripcion.clear();
+        txtTamanio.clear();
+        ComboEstado.setValue(null);
+        comboZonaTatuaje.setValue(null);
+        comboZonaPerforacion.setValue(null);
+        comboMaterial.setValue(null);
+    }
+    
+    @FXML
+    private void editarOnAction(ActionEvent event){
+        Sesion s = tablaSesiones.getSelectionModel().getSelectedItem();
+        
+        if(s == null){
+            lblError.setText("Seleccione una sesion de la tabla");
+            return;
+        }
+        sesionEditando = s;
+        
+        txtRut.setText(s.getCliente().getRut());
+        txtNombre.setText(s.getCliente().getNombre());
+        txtFono.setText(String.valueOf(s.getCliente().getTelefono()));
+        txtDescripcion.setText(s.getDescripcion());
+        txtDuracion.setText(String.valueOf(s.getDuracion()));
+        ComboEstado.setValue(s.getEstado());
+        
+        if(s instanceof Tatuaje t){
+            chackPerforacion.setSelected(false);
+            comboZonaTatuaje.setValue(t.getZonaCuerpo());
+            txtTamanio.setText(String.valueOf(t.getTamanio()));
+        }else if(s instanceof Perforacion p){
+            chackPerforacion.setSelected(true);
+            comboZonaPerforacion.setValue(p.getZonaPerforacion());
+            comboMaterial.setValue(p.getMaterialJoya());
+        }
+        perforacionOnAction(null);
+        
+        txtRut.setDisable(true);
+        txtNombre.setDisable(true);
+        txtFono.setDisable(true);
+        chackPerforacion.setDisable(true);
+        lblError.setText("Editando " + s.getCodigo());
+        lblError.setText("");
+      }
+    
+    @FXML
+    private void cancelarOnAction(ActionEvent event){
+        
+        limpiarFormulario();
+        salirModoEdicion();
+        lblError.setText("");
+    }
+    
+    private void salirModoEdicion(){
+        sesionEditando = null;
+        txtRut.setDisable(false);
+        txtNombre.setDisable(false);
+        txtFono.setDisable(false);
+        chackPerforacion.setDisable(false);
+    }
+    
+    @FXML
+    private void eliminarOnAction(ActionEvent event){
+        Sesion seleccionada = tablaSesiones.getSelectionModel().getSelectedItem();
+        
+        if(seleccionada == null){
+            lblError.setText("Seleccione una sesion de la tabla");
+            return;
+        }
+        if(repository.eliminar(seleccionada.getCodigo())){
+            lblError.setText("Sesion " + seleccionada.getCodigo() + " eliminada");
+            cargarTabla();
+        }else{
+            lblError.setText("No se puede eliminar la sesion");
+        } 
+    }
+    @FXML
+    private void filtrarOnKeyReleased(KeyEvent event){
+        aplicarFiltro();
+        
+    }
+    private void aplicarFiltro(){
+        String texto = txtFiltro.getText().toLowerCase();
+        listaFiltrada.clear();
+        
+        for (Sesion s : listaSesiones){
+            String codigo = s.getCodigo().toLowerCase();
+            String cliente = s.getCliente().getNombre().toLowerCase() + " " + s.getCliente().getRut().toLowerCase();
+            
+            if(codigo.contains(texto)|| cliente.contains(texto)){
+                listaFiltrada.add(s);
+            }
+        }
+    }
+    
+}
