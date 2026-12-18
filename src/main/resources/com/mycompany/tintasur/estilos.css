@@ -1,0 +1,29 @@
+.root {
+    -fx-background-color: #f4f0f7;
+}
+
+.label {
+    -fx-text-fill: #2b1b3d;
+    -fx-font-weight: bold;
+}
+
+#lblError {
+    -fx-text-fill: #c0392b;
+}
+
+.button {
+    -fx-background-color: #8a1c9c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+}
+
+.button:hover {
+    -fx-background-color: #a83bb8;
+}
+
+.text-field, .text-area {
+    -fx-background-radius: 5;
+    -fx-border-color: #c9b3d6;
+    -fx-border-radius: 5;
+}
