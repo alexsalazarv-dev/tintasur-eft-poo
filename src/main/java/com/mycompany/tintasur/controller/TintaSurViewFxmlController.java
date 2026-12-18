@@ -22,6 +22,12 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class TintaSurViewFxmlController implements Initializable {
 
@@ -479,6 +485,31 @@ public class TintaSurViewFxmlController implements Initializable {
             cargarTabla();
         } else {
             lblError.setText("No se puede eliminar la sesion");
+        }
+    }
+    
+    @FXML
+    private void detalleOnAction(ActionEvent event){
+        Sesion s = tablaSesiones.getSelectionModel().getSelectedItem();
+        
+        if(s == null){
+            lblError.setText("Seleccione una sesion de la tabla");
+            return;
+        }
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/tintasur/DetalleSesion-view.fxml"));
+        Parent root = loader.load();
+
+        DetalleSesionController detalle = loader.getController();
+        detalle.setSesion(s);
+
+        Stage ventana = new Stage();
+        ventana.setTitle("Detalle de sesión " + s.getCodigo());
+        ventana.setScene(new Scene(root));
+        ventana.initModality(Modality.APPLICATION_MODAL);
+        ventana.show();
+        }catch (IOException e){
+            lblError.setText("No se pudo abrir la ventana de detalle");
         }
     }
 
