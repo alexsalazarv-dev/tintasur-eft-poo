@@ -56,6 +56,7 @@
             <Button fx:id="buttonCancelar" layoutX="840.0" layoutY="458.0" mnemonicParsing="false" onAction="#cancelarOnAction" prefHeight="32.0" prefWidth="150.0" text="Cancelar" />
             <TextField fx:id="txtFiltro" onKeyReleased="#filtrarOnKeyReleased" prefHeight="29.0" prefWidth="496.0" promptText="Filtrar por Codigo" />
             <ComboBox fx:id="comboFiltroTipo" layoutX="496.0" onAction="#filtrarOnAction" prefWidth="150.0" />
+            <Button fx:id="buttonDetalle" layoutX="840.0" layoutY="508.0" mnemonicParsing="false" onAction="#detalleOnAction" prefHeight="32.0" prefWidth="150.0" text="Ver detalle" />
          </children>
       </AnchorPane>
    </content>
