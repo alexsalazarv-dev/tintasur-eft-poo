@@ -27,6 +27,8 @@ import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -48,6 +50,10 @@ public class TintaSurViewFxmlController implements Initializable {
     private TableColumn<Sesion, String> colMaterial;
     @FXML
     private TableColumn<Sesion, String> colDuracion;
+    @FXML
+    private TableColumn<Sesion, String> colTipo;
+    @FXML
+    private TableColumn<Sesion, String> colCosto;
     @FXML
     private TextField txtRut;
     @FXML
@@ -204,6 +210,21 @@ public class TintaSurViewFxmlController implements Initializable {
             }
             return new SimpleStringProperty("N/A");
         });
+        colTipo.setCellValueFactory(data -> {
+             if (data.getValue() instanceof Tatuaje) {
+                return new SimpleStringProperty("Tatuaje");
+            } else {
+               return new SimpleStringProperty("Perforación");
+            }
+            });
+
+        colCosto.setCellValueFactory(data -> {
+            double costo = data.getValue().calcularCosto();
+            if (data.getValue() instanceof Tatuaje t) {
+               costo = t.calcularCosto(true);
+             }
+               return new SimpleStringProperty("$" + (int) costo);
+            });
 
         tablaSesiones.setItems(listaFiltrada);
     }
@@ -481,6 +502,16 @@ public class TintaSurViewFxmlController implements Initializable {
             lblError.setText("Seleccione una sesion de la tabla");
             return;
         }
+          Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+          alerta.setTitle("Confirmar eliminación");
+          alerta.setHeaderText(null);
+          alerta.setContentText("¿Eliminar la sesión " + seleccionada.getCodigo() + "?");
+
+          ButtonType respuesta = alerta.showAndWait().get();
+    if (respuesta != ButtonType.OK) {
+        lblError.setText("Eliminación cancelada");
+        return;
+    }
         if (repository.eliminar(seleccionada.getCodigo())) {
             lblError.setText("Sesion " + seleccionada.getCodigo() + " eliminada");
             cargarTabla();
