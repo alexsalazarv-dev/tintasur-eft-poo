@@ -40,4 +40,11 @@ public class Tatuaje extends Sesion {
     public boolean requiereConsentimientoFirmado() {
         return true;
     }
+    public double calcularCosto(boolean aplicarDescuento){
+        double costo = calcularCosto();
+        if (aplicarDescuento && getDuracion() < 20){
+            costo = costo - 2000;
+        }
+        return costo;
+    }
 }
