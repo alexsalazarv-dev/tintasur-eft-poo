@@ -227,7 +227,17 @@ public class TintaSurViewFxmlController implements Initializable {
         comboZonaTatuaje.setDisable(esPerforacion);
         txtTamanio.setDisable(esPerforacion);
     }
-
+    private int contarActivas(boolean esTatuaje){
+        int total = 0;
+        for (Sesion s : listaSesiones){
+            boolean mismoTipo = (s instanceof Tatuaje)== esTatuaje;
+            boolean activa = s.getEstado().equals("Agendada") || s.getEstado().equals("En proceso");
+            if (mismoTipo && activa ){
+                total ++;
+            }
+        }
+        return total;
+    }
     @FXML
     private void guardarOnAction(ActionEvent event) {
         try {
@@ -282,10 +292,26 @@ public class TintaSurViewFxmlController implements Initializable {
             }
 
             sesion.setCliente(cliente);
-
+            boolean esTatuaje = !chackPerforacion.isSelected();
+            boolean estadoActivo = ComboEstado.getValue().equals("Agendada") || ComboEstado.getValue().equals("En proceso");
+            
             if (sesionEditando != null) {
+                
                 sesion.setCodigo(sesionEditando.getCodigo());
-
+                
+                boolean eraActiva = sesionEditando.getEstado().equals("Agendada")|| sesionEditando.getEstado().equals("En proceso");
+                
+                if(estadoActivo && !eraActiva){
+                
+                    if (esTatuaje && contarActivas(true)>= 8 ){
+                        lblError.setText("No se puede activar: ya hay 8 tatuajes activos (maximo permitido)");
+                        return;
+                    }
+                    if (!esTatuaje && contarActivas(false)>= 12){
+                        lblError.setText("No se puede activar: ya hay 12 perforaciones activas (maximo permitido)");
+                        return;
+                    }
+                }
                 if (repository.actualizar(sesion)) {
                     lblError.setText("Actualizado: " + sesion.getCodigo());
                     cargarTabla();
@@ -298,6 +324,18 @@ public class TintaSurViewFxmlController implements Initializable {
             }
 
             sesion.setCodigo(generarSiguienteCodigo());
+           
+            
+            if(estadoActivo){
+                if (esTatuaje && contarActivas(true) >= 8){
+                    lblError.setText("No se puede guardar: ya hay 8 tatuajes activos (maximo permitido)");
+                    return;
+                }
+                if (!esTatuaje && contarActivas(false) >= 12 ){
+                    lblError.setText("No se puede guardar: ya hay 12 perforaciones activas (maximo permitido)");
+                    return;
+                }
+            }
 
             if (repository.guardar(sesion)) {
                 lblError.setText("Guardado: " + sesion.getCodigo() + " ($" + (int) sesion.calcularCosto() + ")");
