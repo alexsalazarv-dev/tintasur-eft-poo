@@ -5,6 +5,7 @@ import com.mycompany.tintasur.model.Perforacion;
 import com.mycompany.tintasur.model.Sesion;
 import com.mycompany.tintasur.model.Tatuaje;
 import com.mycompany.tintasur.repository.TintaSurRepository;
+import com.mycompany.tintasur.dao.TintaSurDaoMySQL;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.beans.property.SimpleStringProperty;
@@ -80,7 +81,7 @@ public class TintaSurViewFxmlController implements Initializable {
     @FXML
     private TextField txtFiltro;
 
-    private TintaSurRepository repository = new TintaSurRepository();
+    private TintaSurRepository repository = new TintaSurRepository(new TintaSurDaoMySQL());
     private final ObservableList<Sesion> listaSesiones = FXCollections.observableArrayList();
     private final ObservableList<Sesion> listaFiltrada = FXCollections.observableArrayList();
     private Sesion sesionEditando = null;
