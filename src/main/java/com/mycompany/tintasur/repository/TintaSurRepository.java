@@ -2,14 +2,17 @@
 package com.mycompany.tintasur.repository;
 
 import com.mycompany.tintasur.dao.TintaSurDao;
-import com.mycompany.tintasur.dao.TintaSurDaoMySQL;
 import com.mycompany.tintasur.model.Sesion;
 import java.util.List;
 
 
 public class TintaSurRepository {
     
-    private TintaSurDao dao = new TintaSurDaoMySQL();
+    private TintaSurDao dao;
+    
+    public TintaSurRepository(TintaSurDao dao){
+        this.dao = dao;
+    }
     
     public boolean guardar(Sesion sesion){
         return dao.guardar(sesion);
@@ -26,7 +29,5 @@ public class TintaSurRepository {
     public boolean eliminar(String codigo){
         return dao.eliminar(codigo);
     }
-    
-    
     
 }
