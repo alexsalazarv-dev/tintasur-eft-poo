@@ -82,6 +82,8 @@ public class TintaSurViewFxmlController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         ComboEstado.getItems().addAll("Agendada", "En proceso", "Finalizada", "Cancelada");
+        ComboEstado.setValue("Agendada");
+        ComboEstado.setDisable(true);
         comboZonaTatuaje.getItems().addAll("Brazo", "Antebrazo", "Espalda", "Pecho", "Pierna", "Cuello");
         comboZonaPerforacion.getItems().addAll("Oreja", "Nariz", "Ceja", "Labio", "Ombligo");
         comboMaterial.getItems().addAll("Acero quirurgico", "Titanio", "Oro 14k");
@@ -96,7 +98,7 @@ public class TintaSurViewFxmlController implements Initializable {
         txtTamanio.setPromptText("1 a 100 cm");
 
         txtRut.focusedProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal && sesionEditando == null) { // Al salir del campo RUT (y no en modo edición)
+            if (!newVal && sesionEditando == null) { 
                 String rutBuscado = txtRut.getText().trim();
                 if (rutBuscado.isEmpty()) {
                     txtNombre.setEditable(true);
@@ -135,8 +137,8 @@ public class TintaSurViewFxmlController implements Initializable {
                                 }
                                 perforacionOnAction(null);
 
-                                // El estado queda libre para que elijas el de la nueva sesión
-                                ComboEstado.setValue(null);
+                               
+                                ComboEstado.setValue("Agendada");
                             });
 
                     txtNombre.setEditable(false);
@@ -238,29 +240,65 @@ public class TintaSurViewFxmlController implements Initializable {
         }
         return total;
     }
+    private boolean rutValido(String rut){
+        int guion = rut.indexOf("-");
+        
+        if(guion < 7 || guion > 8){
+            return false;
+        }
+        if (guion != rut.length()-2){
+            return false;
+        }
+        String numero = rut.substring(0, guion);
+        String digito = rut.substring(guion + 1).toUpperCase();
+        
+        try {
+            Integer.parseInt(numero);
+        }catch(NumberFormatException e){
+            return false;
+        }
+        return"0123456789K".contains(digito);
+    }
     @FXML
     private void guardarOnAction(ActionEvent event) {
         try {
-            if (txtRut.getText().isEmpty() || txtNombre.getText().isEmpty()
-                    || txtFono.getText().isEmpty() || txtDescripcion.getText().isEmpty()
-                    || txtDuracion.getText().isEmpty() || ComboEstado.getValue() == null) {
+            if (txtRut.getText().trim().isEmpty() || txtNombre.getText().trim().isEmpty()
+                    || txtFono.getText().trim().isEmpty() || txtDescripcion.getText().trim().isEmpty()
+                    || txtDuracion.getText().trim().isEmpty() || ComboEstado.getValue() == null) {
                 lblError.setText("Complete todos los campos");
                 return;
             }
 
-            if (!txtRut.getText().contains("-")
-                    || txtRut.getText().length() < 9
-                    || txtRut.getText().length() > 10) {
+            if (!rutValido(txtRut.getText().trim())) {
                 lblError.setText("RUT inválido. Ejemplo: 12345678-9");
                 return;
             }
 
-            if (txtFono.getText().length() != 9) {
+            if (txtFono.getText().length() != 9){
                 lblError.setText("El teléfono debe tener 9 dígitos");
                 return;
             }
+               try{
+                   Integer.parseInt(txtFono.getText().trim());
+                }catch(NumberFormatException e){
+                   lblError.setText("El teléfono debe tener solo numero");
+                   return; 
+                }
+            if (txtFono.getText().contains("-")||txtFono.getText().contains ("+")){
+                lblError.setText("El teléfono debe tener solo numeros");
+                return;
+            }
+            
+            if(txtNombre.getText().trim().length() > 100){
+                lblError.setText("El nombre no puede superar los 100 caracteres");
+                return;
+            }
+            if(txtDescripcion.getText().length() > 200){
+                lblError.setText("La descripcion no puede superar los 200 caracteres");
+                return;
+            }
 
-            int duracion = Integer.parseInt(txtDuracion.getText());
+            int duracion = Integer.parseInt(txtDuracion.getText().trim());
             if (duracion < 15 || duracion > 480) {
                 lblError.setText("La duración debe ser entre 15 y 480");
                 return;
@@ -282,7 +320,7 @@ public class TintaSurViewFxmlController implements Initializable {
                     lblError.setText("Complete zona y tamaño");
                     return;
                 }
-                double cm = Double.parseDouble(txtTamanio.getText());
+                double cm = Double.parseDouble(txtTamanio.getText().trim());
                 if (cm < 1 || cm > 100) {
                     lblError.setText("El tamaño debe ser entre 1 y 100 cm");
                     return;
@@ -357,7 +395,7 @@ public class TintaSurViewFxmlController implements Initializable {
         txtDuracion.clear();
         txtDescripcion.clear();
         txtTamanio.clear();
-        ComboEstado.setValue(null);
+        ComboEstado.setValue("Agendada");
         comboZonaTatuaje.setValue(null);
         comboZonaPerforacion.setValue(null);
         comboMaterial.setValue(null);
@@ -385,6 +423,7 @@ public class TintaSurViewFxmlController implements Initializable {
         txtDescripcion.setText(s.getDescripcion());
         txtDuracion.setText(String.valueOf(s.getDuracion()));
         ComboEstado.setValue(s.getEstado());
+        ComboEstado.setDisable(false);
 
         if (s instanceof Tatuaje t) {
             chackPerforacion.setSelected(false);
@@ -417,6 +456,7 @@ public class TintaSurViewFxmlController implements Initializable {
         txtNombre.setDisable(false);
         txtFono.setDisable(false);
         chackPerforacion.setDisable(false);
+        ComboEstado.setDisable(true);
     }
 
     @FXML
