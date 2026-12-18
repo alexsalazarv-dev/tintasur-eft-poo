@@ -13,50 +13,52 @@
 
 <ScrollPane fitToWidth="true" prefHeight="620.0" prefWidth="1145.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.tintasur.controller.TintaSurViewFxmlController">
    <content>
-      <AnchorPane id="AnchorPane" prefHeight="623.0" prefWidth="1130.0">
+      <AnchorPane id="AnchorPane" prefHeight="603.0" prefWidth="1130.0" stylesheets="@estilos.css">
          <children>
-            <TableView fx:id="tablaSesiones" layoutX="-3.0" layoutY="25.0" prefHeight="593.0" prefWidth="649.0">
+            <TableView fx:id="tablaSesiones" layoutX="-1.0" layoutY="25.0" prefHeight="593.0" prefWidth="782.0">
               <columns>
-                <TableColumn fx:id="colCodigo" prefWidth="87.0" text="Codigo" />
-                <TableColumn fx:id="colSesiones" prefWidth="98.0" text="Cliente" />
+                <TableColumn fx:id="colCodigo" prefWidth="95.0" text="Codigo" />
+                <TableColumn fx:id="colSesiones" prefWidth="90.0" text="Cliente" />
                 <TableColumn fx:id="colEstado" prefWidth="87.0" text="Estado" />
                 <TableColumn fx:id="colTamanio" prefWidth="75.0" text="Tamaño" />
-                <TableColumn fx:id="colZona" prefWidth="113.0" text="Zona Tatuaje o Perforacion" />
-                <TableColumn fx:id="colMaterial" minWidth="0.0" prefWidth="94.0" text="Material Joya" />
-                  <TableColumn fx:id="colDuracion" minWidth="0.0" prefWidth="94.0" text="Duración (min)" />
+                <TableColumn fx:id="colZona" prefWidth="105.0" text="Zona Tatuaje o Perforacion" />
+                <TableColumn fx:id="colMaterial" minWidth="0.0" prefWidth="87.0" text="Material Joya" />
+                  <TableColumn fx:id="colDuracion" minWidth="0.0" prefWidth="81.0" text="Duración (min)" />
+                  <TableColumn fx:id="colTipo" prefWidth="81.0" text="Tipo" />
+                  <TableColumn fx:id="colCosto" text="Costo" />
               </columns>
             </TableView>
-            <Label layoutX="660.0" layoutY="32.0" prefHeight="17.0" prefWidth="38.0" text="Rut" />
-            <TextField fx:id="txtRut" layoutX="660.0" layoutY="49.0" />
-            <Label layoutX="660.0" layoutY="81.0" prefHeight="17.0" prefWidth="51.0" text="Nombre" />
-            <TextField fx:id="txtNombre" layoutX="660.0" layoutY="98.0" />
-            <Label layoutX="659.0" layoutY="131.0" prefHeight="17.0" prefWidth="58.0" text="Telefono" />
-            <TextField fx:id="txtFono" layoutX="659.0" layoutY="148.0" />
-            <Label layoutX="659.0" layoutY="183.0" prefHeight="17.0" prefWidth="150.0" text="Total Sesiones" />
-            <TextField fx:id="txtSesiones" layoutX="659.0" layoutY="200.0" />
-            <Label layoutX="659.0" layoutY="234.0" prefHeight="17.0" prefWidth="150.0" text="Duracion (minutos)" />
-            <TextField fx:id="txtDuracion" layoutX="659.0" layoutY="251.0" />
-            <Label layoutX="659.0" layoutY="288.0" prefHeight="17.0" prefWidth="38.0" text="Estado" />
-            <ComboBox fx:id="ComboEstado" layoutX="659.0" layoutY="305.0" prefWidth="150.0" />
-            <TextArea fx:id="txtDescripcion" layoutX="840.0" layoutY="57.0" prefHeight="200.0" prefWidth="240.0" />
-            <Label layoutX="840.0" layoutY="34.0" prefHeight="17.0" prefWidth="150.0" text="Descripcion del Diseño" />
-            <Label layoutX="662.0" layoutY="345.0" prefHeight="17.0" prefWidth="51.0" text="Tamaño" />
-            <TextField fx:id="txtTamanio" layoutX="661.0" layoutY="362.0" />
-            <Label layoutX="659.0" layoutY="394.0" prefHeight="17.0" prefWidth="108.0" text="Zona Tatuaje" />
-            <ComboBox fx:id="comboZonaTatuaje" layoutX="659.0" layoutY="411.0" prefWidth="150.0" />
-            <CheckBox fx:id="chackPerforacion" layoutX="663.0" layoutY="448.0" mnemonicParsing="false" onAction="#perforacionOnAction" prefHeight="17.0" prefWidth="93.0" text="Perforacion" />
-            <Label layoutX="659.0" layoutY="474.0" prefHeight="17.0" prefWidth="108.0" text="Zona Perforacion" />
-            <ComboBox fx:id="comboZonaPerforacion" layoutX="659.0" layoutY="491.0" prefWidth="150.0" />
-            <Label layoutX="659.0" layoutY="524.0" prefHeight="17.0" prefWidth="108.0" text="Material Joya" />
-            <ComboBox fx:id="comboMaterial" layoutX="659.0" layoutY="541.0" prefWidth="150.0" />
-            <Button fx:id="buttonEditar" layoutX="840.0" layoutY="359.0" mnemonicParsing="false" onAction="#editarOnAction" prefHeight="32.0" prefWidth="150.0" text="Editar" />
+            <Label layoutX="792.0" layoutY="44.0" prefHeight="17.0" prefWidth="38.0" text="Rut" />
+            <TextField fx:id="txtRut" layoutX="792.0" layoutY="61.0" />
+            <Label layoutX="792.0" layoutY="93.0" prefHeight="17.0" prefWidth="51.0" text="Nombre" />
+            <TextField fx:id="txtNombre" layoutX="792.0" layoutY="110.0" />
+            <Label layoutX="791.0" layoutY="143.0" prefHeight="17.0" prefWidth="58.0" text="Telefono" />
+            <TextField fx:id="txtFono" layoutX="791.0" layoutY="160.0" />
+            <Label layoutX="791.0" layoutY="195.0" prefHeight="17.0" prefWidth="150.0" text="Total Sesiones" />
+            <TextField fx:id="txtSesiones" layoutX="791.0" layoutY="212.0" />
+            <Label layoutX="791.0" layoutY="246.0" prefHeight="17.0" prefWidth="150.0" text="Duracion (minutos)" />
+            <TextField fx:id="txtDuracion" layoutX="791.0" layoutY="263.0" />
+            <Label layoutX="791.0" layoutY="300.0" prefHeight="17.0" prefWidth="38.0" text="Estado" />
+            <ComboBox fx:id="ComboEstado" layoutX="791.0" layoutY="317.0" prefWidth="150.0" />
+            <TextArea fx:id="txtDescripcion" layoutX="952.0" layoutY="62.0" prefHeight="277.0" prefWidth="164.0" />
+            <Label layoutX="959.0" layoutY="36.0" prefHeight="17.0" prefWidth="150.0" text="Descripcion del Diseño" />
+            <Label layoutX="794.0" layoutY="357.0" prefHeight="17.0" prefWidth="51.0" text="Tamaño" />
+            <TextField fx:id="txtTamanio" layoutX="793.0" layoutY="374.0" />
+            <Label layoutX="791.0" layoutY="406.0" prefHeight="17.0" prefWidth="108.0" text="Zona Tatuaje" />
+            <ComboBox fx:id="comboZonaTatuaje" layoutX="791.0" layoutY="423.0" prefWidth="150.0" />
+            <CheckBox fx:id="chackPerforacion" layoutX="795.0" layoutY="460.0" mnemonicParsing="false" onAction="#perforacionOnAction" prefHeight="17.0" prefWidth="93.0" text="Perforacion" />
+            <Label layoutX="791.0" layoutY="486.0" prefHeight="17.0" prefWidth="108.0" text="Zona Perforacion" />
+            <ComboBox fx:id="comboZonaPerforacion" layoutX="791.0" layoutY="503.0" prefWidth="150.0" />
+            <Label layoutX="791.0" layoutY="536.0" prefHeight="17.0" prefWidth="108.0" text="Material Joya" />
+            <ComboBox fx:id="comboMaterial" layoutX="791.0" layoutY="553.0" prefWidth="150.0" />
+            <Button fx:id="buttonEditar" layoutX="960.0" layoutY="409.0" mnemonicParsing="false" onAction="#editarOnAction" prefHeight="32.0" prefWidth="150.0" text="Editar" />
             <Label fx:id="lblError" layoutX="830.0" layoutY="602.0" prefHeight="20.0" prefWidth="280.0" text="" />
-            <Button fx:id="buttonGuardar1" layoutX="840.0" layoutY="314.0" mnemonicParsing="false" onAction="#guardarOnAction" prefHeight="32.0" prefWidth="150.0" text="Guardar" />
-            <Button fx:id="buttonEliminar" layoutX="840.0" layoutY="408.0" mnemonicParsing="false" onAction="#eliminarOnAction" prefHeight="32.0" prefWidth="150.0" text="Eliminar" />
-            <Button fx:id="buttonCancelar" layoutX="840.0" layoutY="458.0" mnemonicParsing="false" onAction="#cancelarOnAction" prefHeight="32.0" prefWidth="150.0" text="Cancelar" />
-            <TextField fx:id="txtFiltro" onKeyReleased="#filtrarOnKeyReleased" prefHeight="29.0" prefWidth="496.0" promptText="Filtrar por Codigo" />
-            <ComboBox fx:id="comboFiltroTipo" layoutX="496.0" onAction="#filtrarOnAction" prefWidth="150.0" />
-            <Button fx:id="buttonDetalle" layoutX="840.0" layoutY="508.0" mnemonicParsing="false" onAction="#detalleOnAction" prefHeight="32.0" prefWidth="150.0" text="Ver detalle" />
+            <Button fx:id="buttonGuardar1" layoutX="960.0" layoutY="364.0" mnemonicParsing="false" onAction="#guardarOnAction" prefHeight="32.0" prefWidth="150.0" text="Guardar" />
+            <Button fx:id="buttonEliminar" layoutX="960.0" layoutY="458.0" mnemonicParsing="false" onAction="#eliminarOnAction" prefHeight="32.0" prefWidth="150.0" text="Eliminar" />
+            <Button fx:id="buttonCancelar" layoutX="960.0" layoutY="508.0" mnemonicParsing="false" onAction="#cancelarOnAction" prefHeight="32.0" prefWidth="150.0" text="Cancelar" />
+            <TextField fx:id="txtFiltro" onKeyReleased="#filtrarOnKeyReleased" prefHeight="29.0" prefWidth="634.0" promptText="Filtrar por Codigo" />
+            <ComboBox fx:id="comboFiltroTipo" layoutX="632.0" onAction="#filtrarOnAction" prefWidth="150.0" />
+            <Button fx:id="buttonDetalle" layoutX="960.0" layoutY="558.0" mnemonicParsing="false" onAction="#detalleOnAction" prefHeight="32.0" prefWidth="150.0" text="Ver detalle" />
          </children>
       </AnchorPane>
    </content>
