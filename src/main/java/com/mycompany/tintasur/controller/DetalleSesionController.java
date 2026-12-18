@@ -43,7 +43,11 @@ public class DetalleSesionController {
 
         lblEstado.setText("Estado: " + s.getEstado());
         lblDuracion.setText("Duración: " + s.getDuracion() + " min");
-        lblCosto.setText("Costo: $" + (int) s.calcularCosto());
+        double costo = s.calcularCosto();
+        if (s instanceof Tatuaje tat) {
+            costo = tat.calcularCosto(true);
+        }
+        lblCosto.setText("Costo: $" + (int) costo);
         lblCuidado.setText("Cuidados: " + s.obtenerIndicacionesCuidado());
 
         if (s.requiereConsentimientoFirmado()) {
