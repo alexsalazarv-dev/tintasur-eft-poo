@@ -240,6 +240,9 @@ public class TintaSurViewFxmlController implements Initializable {
         }
         return total;
     }
+    private int contarActivas(){
+        return contarActivas(true) + contarActivas(false);
+    }
     private boolean rutValido(String rut){
         int guion = rut.indexOf("-");
         
@@ -376,8 +379,12 @@ public class TintaSurViewFxmlController implements Initializable {
             }
 
             if (repository.guardar(sesion)) {
-                lblError.setText("Guardado: " + sesion.getCodigo() + " ($" + (int) sesion.calcularCosto() + ")");
                 cargarTabla();
+                double costo = sesion.calcularCosto();
+                if(sesion instanceof Tatuaje t){
+                    costo = t.calcularCosto(true);
+                }
+                lblError.setText("Guardado: " + sesion.getCodigo() + " ($" + (int) costo + ") | Activas: " + contarActivas());
                 limpiarFormulario();
             } else {
                 lblError.setText("No se pudo guardar (revise MySQL o límite de cupos activos).");
