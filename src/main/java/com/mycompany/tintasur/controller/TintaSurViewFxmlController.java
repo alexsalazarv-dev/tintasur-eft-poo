@@ -64,7 +64,9 @@ public class TintaSurViewFxmlController implements Initializable {
     @FXML
     private ComboBox<String> comboZonaPerforacion;
     @FXML
-    private ComboBox<String> comboMaterial;
+    private ComboBox<String> comboMaterial;    
+    @FXML
+    private ComboBox<String> comboFiltroTipo;
     @FXML
     private Button buttonGuardar;
     @FXML
@@ -83,6 +85,9 @@ public class TintaSurViewFxmlController implements Initializable {
         comboZonaTatuaje.getItems().addAll("Brazo", "Antebrazo", "Espalda", "Pecho", "Pierna", "Cuello");
         comboZonaPerforacion.getItems().addAll("Oreja", "Nariz", "Ceja", "Labio", "Ombligo");
         comboMaterial.getItems().addAll("Acero quirurgico", "Titanio", "Oro 14k");
+        comboFiltroTipo.getItems().addAll("Todos", "Tatuaje", "Perforación");
+        comboFiltroTipo.setValue("Todos");
+        
 
         txtSesiones.setEditable(false);
         txtRut.setPromptText("Ej: 12345678-9");
@@ -399,15 +404,34 @@ public class TintaSurViewFxmlController implements Initializable {
 
     private void aplicarFiltro() {
         String texto = txtFiltro.getText().toLowerCase();
+        String tipo = comboFiltroTipo.getValue();
         listaFiltrada.clear();
 
         for (Sesion s : listaSesiones) {
             String codigo = s.getCodigo().toLowerCase();
             String cliente = s.getCliente().getNombre().toLowerCase() + " " + s.getCliente().getRut().toLowerCase();
-
-            if (codigo.contains(texto) || cliente.contains(texto)) {
+            
+            boolean coincideTipo = false;
+            
+            if (tipo.equals("Todos")){
+                coincideTipo = true;
+            }else if (tipo.equals("Tatuaje")&& s instanceof Tatuaje){
+                coincideTipo = true;
+            }else if(tipo.equals("Perforación")&& s instanceof Perforacion){
+                coincideTipo = true;
+            }
+            if ((codigo.contains(texto) || cliente.contains(texto))&& coincideTipo) {
                 listaFiltrada.add(s);
             }
         }
     }
+    @FXML
+    private void filtrarOnAction(ActionEvent event){
+        aplicarFiltro();
+        
+        
+    }
+    
+    
+    
 }
